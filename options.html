@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrivacyShield - Settings & PII Configuration</title>
+  <link rel="stylesheet" href="options.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="settings-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="shield-logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L3 7V12C3 17.52 6.84 22.74 12 24C17.16 22.74 21 17.52 21 12V7L12 2Z" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5"/>
+            <path d="M9 12L11 14L15 10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <h2>PrivacyShield</h2>
+          <span>SIH Edition v1.0</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#api-settings" class="nav-item active" data-target="sec-api">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          API & Cloud LLM
+        </a>
+        <a href="#pii-rules" class="nav-item" data-target="sec-rules">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Detection Rules
+        </a>
+        <a href="#sandbox" class="nav-item" data-target="sec-sandbox">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m18 16 4-4-4-4"/>
+            <path d="m6 8-4 4 4 4"/>
+            <path d="m14.5 4-5 16"/>
+          </svg>
+          PII Test Sandbox
+        </a>
+        <a href="#about" class="nav-item" data-target="sec-about">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4"/>
+            <path d="M12 8h.01"/>
+          </svg>
+          Architecture & Privacy
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Section 1: API Settings -->
+      <section id="sec-api" class="content-section active">
+        <div class="section-header">
+          <h2>Google Gemini AI Configuration</h2>
+          <p>PrivacyShield sanitizes all text locally before dispatching to Google Gemini API.</p>
+        </div>
+
+        <div class="card">
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="inputApiKey">Google Gemini API Key</label>
+              <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: #38bdf8; font-size: 11.5px; text-decoration: none;">Get Free Gemini Key (Google AI Studio) &nearr;</a>
+            </div>
+            <div class="input-with-action">
+              <input type="password" id="inputApiKey" placeholder="AIzaSy..." autocomplete="off">
+              <button type="button" id="btnToggleApiKey" class="btn-input-action">Show</button>
+            </div>
+            <span class="field-hint">Your API key is stored strictly in local browser storage (<code>chrome.storage.local</code>: <code>geminiApiKey</code>) and is never transmitted to any third-party server.</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="selectModel">Gemini AI Model</label>
+              <select id="selectModel">
+                <option value="gemini-2.5-flash">Gemini 2.5 Flash (Recommended)</option>
+                <option value="gemini-3.6-flash">Gemini 3.6 Flash (High Speed & Reasoning)</option>
+              </select>
+            </div>
+
+            <div class="form-group flex-1">
+              <label for="inputMaxTokens">Max Response Tokens</label>
+              <input type="number" id="inputMaxTokens" min="256" max="4096" value="1024">
+            </div>
+          </div>
+
+          <!-- Demo Simulator Toggle -->
+          <div class="toggle-card">
+            <div class="toggle-card-info">
+              <div class="toggle-card-title">
+                <span>Hackathon Demo Simulator Mode</span>
+                <span class="badge-tag">Offline Friendly</span>
+              </div>
+              <p>Simulate realistic AI responses and client-side de-redaction without requiring an active Gemini API key or consuming quota.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleDemoMode">
+              <span class="slider round"></span>
+            </label>
+          </div>
+
+          <div class="card-footer">
+            <button id="btnTestApi" class="btn-secondary">Test Connection</button>
+            <button id="btnSaveApi" class="btn-primary">Save API Settings</button>
+          </div>
+          <div id="apiStatusMessage" class="status-msg hidden"></div>
+        </div>
+      </section>
+
+      <!-- Section 2: PII Detection Rules -->
+      <section id="sec-rules" class="content-section">
+        <div class="section-header">
+          <h2>Local Detection Rules</h2>
+          <p>Customize which sensitive patterns are caught by the in-browser regex & heuristic engine.</p>
+        </div>
+
+        <div class="card">
+          <div class="rules-grid">
+            <!-- Aadhaar -->
+            <div class="rule-item">
+              <div class="rule-info">
+                <div class="rule-name">
+                  <span class="pill-aadhaar pill-sm">🪪 Aadhaar Number</span>
+                  <span class="region-badge">India</span>
+                </div>
+                <p>12-digit Indian Unique Identification numbers with Verhoeff checksum algorithm.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="rule_AADHAAR" checked>
+                <span class="slider round"></span>
+              </label>
+            </div>
+
+            <!-- PAN Card -->
+            <div class="rule-item">
+              <div class="rule-info">
+                <div class="rule-name">
+                  <span class="pill-pan pill-sm">💳 PAN Card</span>
+                  <span class="region-badge">India</span>
+                </div>
+                <p>Permanent Account Numbers (5 letters, 4 digits, 1 letter) with status classification.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="rule_PAN" checked>
+                <span class="slider round"></span>
+              </label>
+            </div>
+
+            <!-- Credit Cards -->
+            <div class="rule-item">
+              <div class="rule-info">
+                <div class="rule-name">
+                  <span class="pill-credit_card pill-sm">💳 Credit / Debit Cards</span>
+                  <span class="region-badge">Global</span>
+                </div>
+                <p>Visa, Mastercard, RuPay, Amex numbers with Luhn mod-10 mathematical validation.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="rule_CREDIT_CARD" checked>
+                <span class="slider round"></span>
+              </label>
+            </div>
+
+            <!-- Indian Phone -->
+            <div class="rule-item">
+              <div class="rule-info">
+                <div class="rule-name">
+                  <span class="pill-phone pill-sm">📞 Phone Numbers</span>
+                  <span class="region-badge">India & Global</span>
+                </div>
+                <p>Indian +91, 10-digit mobile formats and E.164 international phone formats.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="rule_INDIAN_PHONE" checked>
+                <span class="slider round"></span>
+              </label>
+            </div>
+
+            <!-- Email -->
+            <div class="rule-item">
+              <div class="rule-info">
+                <div class="rule-name">
+                  <span class="pill-email pill-sm">📧 Email Addresses</span>
+                  <span class="region-badge">Global</span>
+                </div>
+                <p>RFC 5322 standard personal and corporate email addresses.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="rule_EMAIL" checked>
+                <span class="slider round"></span>
+              </label>
+            </div>
+
+            <!-- API Keys & Secrets -->
+            <div class="rule-item">
+              <div class="rule-info">
+                <div class="rule-name">
+                  <span class="pill-api_key pill-sm">🔑 API Keys & Entropy Secrets</span>
+                  <span class="region-badge">Global</span>
+                </div>
+                <p>AWS, GitHub, Slack tokens, JWTs, and Shannon high-entropy cryptographic strings.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="rule_API_KEYS" checked>
+                <span class="slider round"></span>
+              </label>
+            </div>
+
+            <!-- IP Addresses -->
+            <div class="rule-item">
+              <div class="rule-info">
+                <div class="rule-name">
+                  <span class="pill-ip_address pill-sm">🌐 IP Addresses</span>
+                  <span class="region-badge">Global</span>
+                </div>
+                <p>IPv4 and IPv6 network addresses.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="rule_IPV4" checked>
+                <span class="slider round"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <button id="btnSaveRules" class="btn-primary">Save Detection Rules</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: PII Test Sandbox -->
+      <section id="sec-sandbox" class="content-section">
+        <div class="section-header">
+          <h2>Interactive PII Sandbox</h2>
+          <p>Test the real-time local redaction pipeline on sample Indian and international data.</p>
+        </div>
+
+        <div class="card">
+          <div class="sandbox-controls">
+            <button id="btnLoadSample1" class="btn-chip">Load Indian KYC Sample</button>
+            <button id="btnLoadSample2" class="btn-chip">Load Developer API Keys Sample</button>
+            <button id="btnLoadSample3" class="btn-chip">Load Payment & PII Sample</button>
+          </div>
+
+          <div class="form-group">
+            <label>Raw Test Input</label>
+            <textarea id="sandboxInput" rows="5" placeholder="Enter custom text containing names, Aadhaar, PAN, phone numbers, or tokens to test local redaction..."></textarea>
+          </div>
+
+          <div class="sandbox-results">
+            <div class="sandbox-column">
+              <div class="column-header">
+                <span class="col-title">Detected Entities</span>
+                <span id="sandboxEntityCount" class="badge-count">0 items</span>
+              </div>
+              <div id="sandboxEntitiesList" class="entities-box">
+                <span class="empty-hint">Type or click a sample to see detected items.</span>
+              </div>
+            </div>
+
+            <div class="sandbox-column">
+              <div class="column-header">
+                <span class="col-title">Sanitized Payload</span>
+                <span class="sec-badge">Safe for Cloud</span>
+              </div>
+              <div id="sandboxRedactedOutput" class="redacted-box">
+                <span class="empty-hint">Sanitized text preview will appear here.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Architecture & Privacy Model -->
+      <section id="sec-about" class="content-section">
+        <div class="section-header">
+          <h2>Architecture & Security Model</h2>
+          <p>How PrivacyShield guarantees zero PII cloud leakage.</p>
+        </div>
+
+        <div class="card">
+          <div class="arch-flow">
+            <div class="arch-step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <h4>Local Pattern & ONNX Inference</h4>
+                <p>Text is extracted from the webpage and processed entirely inside browser memory using regex heuristics and a Web Worker ONNX BERT NER model.</p>
+              </div>
+            </div>
+            <div class="arch-step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <h4>Tokenization & Session Mapping</h4>
+                <p>Identified entities are replaced with deterministic placeholder tokens (e.g. <code>[AADHAAR_1]</code>, <code>[PERSON_1]</code>). The mapping table is stored strictly in client RAM.</p>
+              </div>
+            </div>
+            <div class="arch-step">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <h4>Sanitized Cloud LLM Call</h4>
+                <p>Only the redacted text is transmitted over HTTPS to Anthropic Claude. The cloud model never sees real names, IDs, numbers, or keys.</p>
+              </div>
+            </div>
+            <div class="arch-step">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <h4>Client-Side De-redaction</h4>
+                <p>Upon receiving the AI's response, PrivacyShield locally reconstructs the original values into the client view.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

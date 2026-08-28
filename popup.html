@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrivacyShield - Control Center</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="shield-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L3 7V12C3 17.52 6.84 22.74 12 24C17.16 22.74 21 17.52 21 12V7L12 2Z" fill="url(#shield_grad)" stroke="#38BDF8" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M9 12L11 14L15 10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="shield_grad" x1="12" y1="2" x2="12" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0284C7"/>
+                <stop offset="1" stop-color="#0369A1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>PrivacyShield</h1>
+          <span class="badge-tag">Gemini 2.0 AI Guard</span>
+        </div>
+      </div>
+
+      <button id="btnOptions" class="icon-btn" title="Settings & Gemini API Key">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Main Control Panel -->
+    <div class="control-panel">
+      <!-- Status Card -->
+      <div class="status-card">
+        <div class="status-row">
+          <div class="status-item">
+            <span class="status-dot green" id="apiStatusDot"></span>
+            <span class="status-title" id="apiStatusText">Checking Gemini API...</span>
+          </div>
+          <span class="status-pill" id="modelPill">Gemini 1.5 Flash</span>
+        </div>
+      </div>
+
+      <!-- Quick Gemini API Key Paste Box -->
+      <div class="api-key-box" id="popupApiKeyBox">
+        <div class="api-key-header">
+          <label for="popupApiKeyInput"><b>Google Gemini API Key:</b></label>
+          <a href="https://aistudio.google.com/app/apikey" target="_blank" class="link-sm">Get Free Key &nearr;</a>
+        </div>
+        <div class="api-input-row">
+          <input type="password" id="popupApiKeyInput" placeholder="Paste AIzaSy... key here" autocomplete="off">
+          <button id="btnSavePopupKey" class="btn-save-key">Save</button>
+        </div>
+        <span class="api-key-feedback" id="popupKeyFeedback"></span>
+      </div>
+
+      <!-- Quick Action: Trigger On-Page Scan -->
+      <button id="btnTriggerPageScan" class="btn-primary">
+        <span class="btn-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span>Scan & Redact Current Page</span>
+      </button>
+
+      <!-- Toggle Floating Action Button -->
+      <div class="toggle-card">
+        <div class="toggle-info">
+          <span class="toggle-title">Floating Shield on Webpages</span>
+          <span class="toggle-desc">Shows floating action button on all pages</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggleFab" checked>
+          <span class="slider round"></span>
+        </label>
+      </div>
+
+      <!-- How to use guide card -->
+      <div class="guide-card">
+        <div class="guide-title">
+          <span>💡 How to Use PrivacyShield</span>
+        </div>
+        <ol class="guide-steps">
+          <li>Look for the <b>floating shield button (🛡️)</b> at the bottom-right of any webpage.</li>
+          <li>Click it to <b>instantly redact PII</b> (Aadhaar, PAN, Card, Phone, Email, Keys) directly in the DOM.</li>
+          <li>Click <b>"Send Redacted Page to AI"</b> in the on-page banner.</li>
+          <li>Review the Gemini response and toggle <b>"Reveal Real Values"</b> safely.</li>
+        </ol>
+      </div>
+
+      <!-- Settings Shortcut -->
+      <button id="btnOpenOptions" class="btn-secondary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Configure Gemini API Key & Detection Rules</span>
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

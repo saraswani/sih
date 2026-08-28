@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrivacyShield - Live Demo Test Page</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      max-width: 800px;
+      background: #ffffff;
+      padding: 36px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+    h1 {
+      color: #0f172a;
+      font-size: 24px;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      font-size: 12px;
+      background: #e0f2fe;
+      color: #0284c7;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .alert-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #334155;
+      margin: 20px 0 10px 0;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 6px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    .data-table th, .data-table td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .data-table th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: #475569;
+    }
+    .content-paragraph {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>
+      🛡️ PrivacyShield Test Document
+      <span class="badge">Live PII Demo</span>
+    </h1>
+
+    <div class="alert-box">
+      <b>💡 Testing Instructions:</b> Click the floating blue shield button (<b>🛡️</b>) in the bottom-right corner of this page to watch all sensitive values (Aadhaar, PAN, Credit Card, Email, Phone, Keys) get redacted in-place directly on this screen before sending to Gemini AI!
+    </div>
+
+    <div class="section-title">Customer KYC & Identity Record</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Attribute</th>
+          <th>Original Value (Live DOM)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Customer Name</b></td>
+          <td>Rahul Sharma</td>
+        </tr>
+        <tr>
+          <td><b>Indian Aadhaar Number</b></td>
+          <td>4321 8765 9876</td>
+        </tr>
+        <tr>
+          <td><b>Indian PAN Card</b></td>
+          <td>ABCDE1234F</td>
+        </tr>
+        <tr>
+          <td><b>Mobile Number</b></td>
+          <td>+91 98765 43210</td>
+        </tr>
+        <tr>
+          <td><b>Personal Email</b></td>
+          <td>rahul.sharma@example.com</td>
+        </tr>
+        <tr>
+          <td><b>Payment Card</b></td>
+          <td>4111 1111 1111 1111</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-title">Developer & Cloud Infrastructure Credentials</div>
+    <p class="content-paragraph">
+      The backend production database at <b>192.168.1.100</b> is managed by admin <b>priya.patel@company.org</b> (phone: <b>+91-9123456789</b>).
+      The staging AWS Access Key is <b>AKIAIOSFODNN7EXAMPLE</b> and GitHub personal token is <b>ghp_9876543210abcdef9876543210abcdef9876</b>.
+    </p>
+
+    <div class="section-title">Executive Summary</div>
+    <p class="content-paragraph">
+      Please contact rahul.sharma@example.com if you have any questions regarding Aadhaar 4321 8765 9876 verification or the transaction on card 4111 1111 1111 1111.
+    </p>
+  </div>
+</body>
+</html>
